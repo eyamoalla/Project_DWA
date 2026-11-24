@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion - Gestion PFE</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+
+<div class="login-container">
+
+    <h1>Gestion des PFE</h1>
+    <h2>Connexion</h2>
+
+    <div th:if="${param.error}" class="error">
+        Nom d'utilisateur ou mot de passe incorrect.
+    </div>
+
+    <div th:if="${param.logout}" class="success">
+        Vous avez été déconnecté avec succès.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+
+        <label for="username">Nom d'utilisateur</label>
+        <input type="text"
+               id="username"
+               name="username"
+               required
+               autofocus>
+
+        <label for="password">Mot de passe</label>
+        <input type="password"
+               id="password"
+               name="password"
+               required>
+
+        <button type="submit">Se connecter</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,4 +1,4 @@
-package com.dwa.pfe.PFE_MANAGEMENT.PFE.contoller;
+package com.dwa.pfe.PFE_MANAGEMENT.PFE.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
