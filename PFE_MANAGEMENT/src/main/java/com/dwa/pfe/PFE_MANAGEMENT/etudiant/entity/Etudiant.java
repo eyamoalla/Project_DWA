@@ -1,5 +1,6 @@
 package com.dwa.pfe.PFE_MANAGEMENT.etudiant.entity;
 
+import com.dwa.pfe.PFE_MANAGEMENT.user.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
@@ -7,6 +8,8 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -29,4 +32,8 @@ public class Etudiant {
     private Niveau niveau;
     
     private String filiere;
+    
+    @OneToOne
+    @JoinColumn(name = "user_id", unique = true)
+    private User user;
 }
