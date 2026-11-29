@@ -2,7 +2,9 @@ package com.dwa.pfe.PFE_MANAGEMENT.soutenance.entity;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import com.dwa.pfe.PFE_MANAGEMENT.PFE.entity.PFE;
@@ -16,6 +18,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import lombok.Getter;
 import lombok.Setter;
@@ -42,13 +45,8 @@ public class Soutenance {
 	    @JoinColumn(name = "pfe_id", nullable = false, unique = true)
 	    private PFE pfe;
 
-	    @ManyToMany
-	    @JoinTable(
-	        name = "soutenance_enseignants",
-	        joinColumns = @JoinColumn(name = "soutenance_id"),
-	        inverseJoinColumns = @JoinColumn(name = "enseignant_id")
-	    )
-	    private Map<String, Enseignant> jury = new HashMap<>();
+	    @OneToMany(mappedBy = "soutenance")
+	    private List<MembreJury> membresJury = new ArrayList<>();
 
 	}
 

@@ -44,11 +44,11 @@ public class PFE {
 	@Enumerated(EnumType.STRING)
     private Mention mention; 
 	
-	@OneToMany
+	@OneToMany(mappedBy = "pfe")
 	private List<Etudiant> etudiants = new ArrayList<>();
 	
 	@OneToOne
-	@JoinColumn(name="sujet_id",nullable = false)
+	@JoinColumn(name="sujet_id",nullable = false, unique = true)
 	private Sujet sujet;
 	
 	@ManyToOne
@@ -59,5 +59,4 @@ public class PFE {
 	private Soutenance soutenance;
 	
 	
-
 }

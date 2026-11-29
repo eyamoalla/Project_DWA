@@ -8,4 +8,5 @@ import com.dwa.pfe.PFE_MANAGEMENT.etudiant.entity.Etudiant;
 
 public interface EtudiantRepository extends JpaRepository<Etudiant, Long> {
     Optional<Etudiant> findByUserUsername(String username);
+    boolean existsByMatricule(String matricule);
 }
