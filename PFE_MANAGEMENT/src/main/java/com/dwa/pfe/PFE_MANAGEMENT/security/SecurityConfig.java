@@ -24,46 +24,43 @@ public class SecurityConfig {
             throws Exception {
 
         http
-            .authorizeHttpRequests(auth -> auth
+                .authorizeHttpRequests(auth -> auth
 
-                .requestMatchers(
-                    "/",
-                    "/login",
-                    "/inscription",
-                    "/css/**",
-                    "/js/**",
-                    "/images/**"
-                ).permitAll()
+                        .requestMatchers(
+                                "/",
+                                "/login",
+                                "/inscription",
+                                "/css/**",
+                                "/js/**",
+                                "/images/**",
+                                "/access-denied")
+                        .permitAll()
 
-                .requestMatchers("/admin/**")
-                    .hasRole("ADMINISTRATEUR")
+                        .requestMatchers("/admin/**")
+                        .hasRole("ADMINISTRATEUR")
 
-                .requestMatchers("/etudiant/**")
-                    .hasRole("ETUDIANT")
+                        .requestMatchers("/etudiant/**")
+                        .hasRole("ETUDIANT")
 
-                .requestMatchers("/enseignant/**")
-                    .hasRole("ENSEIGNANT")
+                        .requestMatchers("/enseignant/**")
+                        .hasRole("ENSEIGNANT")
 
-                .anyRequest().authenticated()
-            )
+                        .anyRequest().authenticated())
 
-            .formLogin(form -> form
-                .loginPage("/login")
-                .successHandler(successHandler)
-                .permitAll()
-            )
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .successHandler(successHandler)
+                        .permitAll())
 
-            .logout(logout -> logout
-                .logoutUrl("/logout")
-                .logoutSuccessUrl("/login?logout")
-                .invalidateHttpSession(true)
-                .deleteCookies("JSESSIONID")
-                .permitAll()
-            )
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/login?logout")
+                        .invalidateHttpSession(true)
+                        .deleteCookies("JSESSIONID")
+                        .permitAll())
 
-            .exceptionHandling(ex -> ex
-                .accessDeniedPage("/access-denied")
-            );
+                .exceptionHandling(ex -> ex
+                        .accessDeniedPage("/access-denied"));
 
         return http.build();
     }

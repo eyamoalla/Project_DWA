@@ -4,6 +4,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -15,7 +16,7 @@ import jakarta.validation.Valid;
 
 @Controller
 public class EtudiantController {
-	private final EtudiantService etudiantService;
+    private final EtudiantService etudiantService;
 
     public EtudiantController(EtudiantService etudiantService) {
         this.etudiantService = etudiantService;
@@ -32,19 +33,17 @@ public class EtudiantController {
 
     @PostMapping("/inscription")
     public String inscrire(
-            @Valid InscriptionEtudiantDTO inscriptionDTO,
+            @Valid @ModelAttribute("inscriptionDTO") InscriptionEtudiantDTO inscriptionDTO,
             BindingResult result,
             Model model,
             RedirectAttributes redirectAttributes) {
 
-        
         if (!inscriptionDTO.getPassword()
                 .equals(inscriptionDTO.getConfirmPassword())) {
             result.rejectValue(
-                "confirmPassword",
-                "error.confirmPassword",
-                "Les mots de passe ne correspondent pas."
-            );
+                    "confirmPassword",
+                    "error.confirmPassword",
+                    "Les mots de passe ne correspondent pas.");
         }
 
         if (result.hasErrors()) {
@@ -56,9 +55,8 @@ public class EtudiantController {
             etudiantService.inscrireEtudiant(inscriptionDTO);
 
             redirectAttributes.addFlashAttribute(
-                "successMessage",
-                "Votre compte a été créé avec succès. Vous pouvez vous connecter."
-            );
+                    "successMessage",
+                    "Votre compte a été créé avec succès. Vous pouvez vous connecter.");
 
             return "redirect:/login";
 

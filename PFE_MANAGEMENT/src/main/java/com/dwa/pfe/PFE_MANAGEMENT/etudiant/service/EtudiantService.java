@@ -9,8 +9,7 @@ import com.dwa.pfe.PFE_MANAGEMENT.etudiant.repository.EtudiantRepository;
 import com.dwa.pfe.PFE_MANAGEMENT.user.Role;
 import com.dwa.pfe.PFE_MANAGEMENT.user.User;
 import com.dwa.pfe.PFE_MANAGEMENT.user.UserService;
-
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class EtudiantService {
@@ -21,6 +20,8 @@ public EtudiantService( EtudiantRepository etudiantRepo, UserService userService
 	this.etudiantRepo = etudiantRepo ;
 	this.userService = userService;
 }
+
+@Transactional
 public Etudiant inscrireEtudiant(InscriptionEtudiantDTO dto) {
 
     if (etudiantRepo.existsByMatricule(dto.getMatricule())) {

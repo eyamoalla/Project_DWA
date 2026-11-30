@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouveau Enseignant</title>
+    <link rel="stylesheet" th:href="@{/css/inscri.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Nouveau Enseignant</h1>
+    <p>Créez le compte d'un nouvel enseignant.</p>
+
+    <div th:if="${errorMessage}" class="alert error" th:text="${errorMessage}"></div>
+
+    <form th:action="@{/admin/enseignants}"
+          th:object="${enseignantRequest}"
+          method="post">
+
+       
+        <h2>Compte</h2>
+
+        <div class="form-group">
+            <label for="username">Nom d'utilisateur</label>
+            <input type="text"
+                   id="username"
+                   th:field="*{username}"
+                   required>
+
+            <span th:if="${#fields.hasErrors('username')}"
+                  th:errors="*{username}"
+                  class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <input type="password"
+                   id="password"
+                   th:field="*{password}"
+                   required>
+
+            <span th:if="${#fields.hasErrors('password')}"
+                  th:errors="*{password}"
+                  class="error-message"></span>
+        </div>
+
+       
+
+        
+        <h2>Informations personnelles</h2>
+
+    
+
+        <div class="form-group">
+            <label for="nom">Nom</label>
+            <input type="text"
+                   id="nom"
+                   th:field="*{nom}"
+                   required>
+
+            <span th:if="${#fields.hasErrors('nom')}"
+                  th:errors="*{nom}"
+                  class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="prenom">Prénom</label>
+            <input type="text"
+                   id="prenom"
+                   th:field="*{prenom}"
+                   required>
+
+            <span th:if="${#fields.hasErrors('prenom')}"
+                  th:errors="*{prenom}"
+                  class="error-message"></span>
+        </div>
+
+
+        <div class="form-group">
+            <label for="nbMaxPFE">Nombre maximum de PFE</label>
+            <input type="number" min="1" 
+                   id="nbMaxPFE"
+                   th:field="*{nbMaxPFE}"
+                   required>
+
+            <span th:if="${#fields.hasErrors('nbMaxPFE')}"
+                  th:errors="*{nbMaxPFE}"
+                  class="error-message"></span>
+        </div>
+
+        <div th:if="${successMessage}" th:text="${successMessage}"
+     style="color: green; text-align: center;"></div>
+
+        <button type="submit">Ajouter</button>
+
+    </form>
+
+
+</div>
+
+</body>
+</html>

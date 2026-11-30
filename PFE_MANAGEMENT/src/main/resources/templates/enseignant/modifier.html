@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier enseignant</title>
+    <link rel="stylesheet" th:href="@{/css/inscri.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Modifier l'enseignant</h1>
+    <form th:action="@{/admin/enseignants/{id}/modifier(id=${id})}"
+          th:object="${modifierRequest}" method="post">
+        <label for="nom">Nom</label>
+        <input type="text" th:field="*{nom}">
+        <span class="error-message" th:errors="*{nom}"></span>
+
+        <label for="prenom">Prénom</label>
+        <input type="text" th:field="*{prenom}">
+        <span class="error-message" th:errors="*{prenom}"></span>
+
+        <label for="nbMaxPFE">Nombre maximum de PFE</label>
+        <input type="number" min="1" th:field="*{nbMaxPFE}">
+        <span class="error-message" th:errors="*{nbMaxPFE}"></span>
+
+        <button type="submit">Enregistrer</button>
+    </form>
+    <p><a th:href="@{/admin/enseignants/{id}(id=${id})}">Annuler</a></p>
+</div>
+</body>
+</html>

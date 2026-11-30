@@ -1,8 +1,7 @@
 package com.dwa.pfe.PFE_MANAGEMENT.enseignant.entity;
-
+import com.dwa.pfe.PFE_MANAGEMENT.user.User;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
-import com.dwa.pfe.PFE_MANAGEMENT.user.User;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

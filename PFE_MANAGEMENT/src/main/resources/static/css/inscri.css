@@ -1,0 +1,7 @@
+body { font-family: Arial, sans-serif; background: #f2f4f7; }
+.container { width: 320px; margin: 40px auto; padding: 25px; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.container h1, .container h2, .container p { text-align: center; }
+.container input, .container select { width: 100%; padding: 8px; margin: 8px 0; box-sizing: border-box; }
+.container button { width: 100%; padding: 10px; background: #2c6bed; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.error { color: red; text-align: center; }
+.error-message { color: red; font-size: 0.9em; }

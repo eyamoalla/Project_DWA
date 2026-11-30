@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des enseignants</title>
+    <link rel="stylesheet" th:href="@{/css/inscri.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <div class="container">
+        <h1>Liste des enseignants</h1>
+
+        <p th:if="${#lists.isEmpty(enseignants)}">Aucun enseignant.</p>
+
+        <table th:unless="${#lists.isEmpty(enseignants)}"
+               style="width: 100%; text-align: left;">
+            <tr><th>Nom</th><th>Prénom</th><th>Max PFE</th></tr>
+            <tr th:each="e : ${enseignants}">
+                <td th:text="${e.nom}"></td>
+                <td th:text="${e.prenom}"></td>
+                <td th:text="${e.nbMaxPFE}"></td>
+                <td><a th:href="@{/admin/enseignants/{id}(id=${e.id})}">Détails</a></td>
+            </tr>
+            
+        </table>
+
+        <p><a th:href="@{/admin/enseignants/nouveau}">Ajouter un enseignant</a></p>
+    </div>
+</body>
+</html>

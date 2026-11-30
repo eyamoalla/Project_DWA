@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails enseignant</title>
+    <link rel="stylesheet" th:href="@{/css/inscri.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <div class="container">
+        <h1>Détails de l'enseignant</h1>
+        <p>Nom : <span th:text="${enseignant.nom}"></span></p>
+        <p>Prénom : <span th:text="${enseignant.prenom}"></span></p>
+        <p>Nombre maximum de PFE : <span th:text="${enseignant.nbMaxPFE}"></span></p>
+        <p><a th:href="@{/admin/enseignants/{id}/modifier(id=${enseignant.id})}">Modifier</a></p>
+        <p><a th:href="@{/admin/enseignants}">Retour à la liste</a></p>
+    </div>
+</body>
+</html>

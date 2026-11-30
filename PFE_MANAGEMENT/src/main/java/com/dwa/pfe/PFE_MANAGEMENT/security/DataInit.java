@@ -7,7 +7,8 @@ import org.springframework.stereotype.Component;
 import com.dwa.pfe.PFE_MANAGEMENT.user.Role;
 import com.dwa.pfe.PFE_MANAGEMENT.user.User;
 import com.dwa.pfe.PFE_MANAGEMENT.user.UserRepo;
-
+import com.dwa.pfe.PFE_MANAGEMENT.enseignant.entity.Enseignant;
+import com.dwa.pfe.PFE_MANAGEMENT.enseignant.repository.EnseignantRepository;
 @Component
 public class DataInit implements CommandLineRunner {
 
@@ -17,14 +18,24 @@ public class DataInit implements CommandLineRunner {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    @Autowired
+    private EnseignantRepository enseignantRepo;
+
     @Override
     public void run(String... args) {
-        if (userRepo.count() > 0) {
-            return; // users already created
+        if (userRepo.count() == 0) {
+            creer("admin", "admin123", Role.ADMINISTRATEUR);
+            creer("prof1", "prof123", Role.ENSEIGNANT);
         }
-        creer("admin", "admin123", Role.ADMINISTRATEUR);
-        creer("prof1", "prof123", Role.ENSEIGNANT);
-        creer("etudiant1", "etud123", Role.ETUDIANT);
+        if (enseignantRepo.findByUserUsername("prof1").isEmpty()) {
+            Enseignant e = new Enseignant();
+            e.setNom("Ben Ali");
+            e.setPrenom("Sami");
+            e.setNbMaxPFE(5);
+            e.setUser(userRepo.findByUsername("prof1").orElseThrow());
+            enseignantRepo.save(e);
+}
+       
     }
 
     private void creer(String username, String password, Role role) {
