@@ -11,7 +11,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.dwa.pfe.PFE_MANAGEMENT.enseignant.dto.CreateEnseignantRequest;
 import com.dwa.pfe.PFE_MANAGEMENT.enseignant.dto.EnseignantResponse;
 import com.dwa.pfe.PFE_MANAGEMENT.enseignant.service.EnseignantService;
-import com.dwa.pfe.PFE_MANAGEMENT.enseignant.dto.UpdateEnseignantRequest;   
+import com.dwa.pfe.PFE_MANAGEMENT.enseignant.dto.UpdateEnseignantRequest;
 import jakarta.validation.Valid;
 
 @Controller
@@ -53,11 +53,13 @@ public class AdminEnseignantController {
 
     @GetMapping("/admin/enseignants/{id}")
     public String details(@PathVariable Long id, Model model) {
-    model.addAttribute("enseignant", enseignantService.trouverEnseignant(id));
-    return "enseignant/details";
+        model.addAttribute("enseignant", enseignantService.trouverEnseignant(id));
+        model.addAttribute("pfesEncadres", enseignantService.listerPfesEncadres(id));
+        model.addAttribute("soutenancesJury", enseignantService.listerSoutenances(id));
+        return "enseignant/details";
 
     }
-    
+
     @GetMapping("/admin/enseignants/{id}/modifier")
     public String modifier(@PathVariable Long id, Model model) {
         EnseignantResponse enseignant = enseignantService.trouverEnseignant(id);
@@ -68,16 +70,21 @@ public class AdminEnseignantController {
         model.addAttribute("modifierRequest", request);
         model.addAttribute("id", id);
         return "enseignant/modifier";
-}
+    }
 
     @PostMapping("/admin/enseignants/{id}/modifier")
     public String enregistrer(@PathVariable Long id,
             @Valid @ModelAttribute("modifierRequest") UpdateEnseignantRequest request,
-            BindingResult result) {
+            BindingResult result, Model model) {
         if (result.hasErrors()) {
             return "enseignant/modifier";
         }
-        enseignantService.modifierEnseignant(id, request);
+        try {
+            enseignantService.modifierEnseignant(id, request);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("errorMessage", e.getMessage());
+            return "enseignant/modifier";
+        }
         return "redirect:/admin/enseignants/" + id;
     }
 

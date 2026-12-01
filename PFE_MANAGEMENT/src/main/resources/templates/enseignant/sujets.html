@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sujets Disponibles</title>
+    <link rel="stylesheet" th:href="@{/css/inscri.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<h1>Sujets disponibles</h1>
+<div class="success" th:if="${successMessage}" th:text="${successMessage}"></div>
+<div class="error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+<p th:if="${#lists.isEmpty(sujets)}">Aucun sujet disponible.</p>
+<table th:unless="${#lists.isEmpty(sujets)}">
+    <tr><th>Titre</th><th>Technologies</th><th>Entreprise</th><th></th></tr>
+    <tr th:each="s : ${sujets}">
+        <td th:text="${s.titre}"></td>
+        <td th:text="${s.technologies}"></td>
+        <td th:text="${s.entreprise}"></td>
+        <td><form th:action="@{/enseignant/sujets/{id}/choisir(id=${s.pfeId})}" method="post">
+            <button type="submit">Choisir</button></form></td>
+    </tr>
+</table>
+<a th:href="@{/enseignant/dashboard}">Retour</a>
+
+</body>
+</html>

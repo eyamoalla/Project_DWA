@@ -8,6 +8,7 @@
 <body>
 <div class="container">
     <h1>Modifier l'enseignant</h1>
+    <div class="error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
     <form th:action="@{/admin/enseignants/{id}/modifier(id=${id})}"
           th:object="${modifierRequest}" method="post">
         <label for="nom">Nom</label>

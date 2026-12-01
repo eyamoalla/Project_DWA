@@ -13,6 +13,27 @@
         <p>Nom : <span th:text="${enseignant.nom}"></span></p>
         <p>Prénom : <span th:text="${enseignant.prenom}"></span></p>
         <p>Nombre maximum de PFE : <span th:text="${enseignant.nbMaxPFE}"></span></p>
+        <h2>PFE encadrés</h2>
+        <p th:if="${#lists.isEmpty(pfesEncadres)}">Aucun PFE encadré.</p>
+        <table th:unless="${#lists.isEmpty(pfesEncadres)}">
+            <tr><th>Titre</th><th>État</th></tr>
+            <tr th:each="p : ${pfesEncadres}">
+                <td th:text="${p.titre}"></td>
+                <td th:text="${p.etat}"></td>
+            </tr>
+        </table>
+        <h2>Soutenances en tant que membre du jury</h2>
+        <p th:if="${#lists.isEmpty(soutenancesJury)}">Aucune soutenance en tant que membre du jury.</p>
+        <table th:unless="${#lists.isEmpty(soutenancesJury)}">
+            <tr><th>Titre</th><th>Date</th><th>Heure</th><th>Salle</th><th>Rôle</th></tr>
+            <tr th:each="s : ${soutenancesJury}">
+                <td th:text="${s.titre}"></td>
+                <td th:text="${s.date}"></td>
+                <td th:text="${s.heure}"></td>
+                <td th:text="${s.salle}"></td>
+                <td th:text="${s.role}"></td>
+            </tr>
+        </table>
         <p><a th:href="@{/admin/enseignants/{id}/modifier(id=${enseignant.id})}">Modifier</a></p>
         <p><a th:href="@{/admin/enseignants}">Retour à la liste</a></p>
     </div>
