@@ -59,4 +59,9 @@ public class PFE {
 	private Soutenance soutenance;
 	
 	
+	@ManyToOne
+	@JoinColumn(name = "binome_invite_id")
+	private Etudiant binomeInvite; 
+	
+	
 }

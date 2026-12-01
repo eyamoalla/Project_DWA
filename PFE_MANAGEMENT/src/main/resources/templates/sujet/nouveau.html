@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouveau Sujet</title>
+    <link rel="stylesheet" th:href="@{/css/inscri.css}">
+</head>
+
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="container">
+    <h1>Déposer un sujet</h1>
+<div class="success" th:if="${successMessage}" th:text="${successMessage}"></div>
+<div class="error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+<form th:action="@{/etudiant/sujet}" th:object="${sujetRequest}" method="post">
+    <label for="titre">Titre</label>
+    <input type="text" th:field="*{titre}">
+    <span class="error-message" th:errors="*{titre}"></span>
+
+    <label for="description">Description</label>
+    <textarea th:field="*{description}" rows="4"></textarea>
+    <span class="error-message" th:errors="*{description}"></span>
+
+    <label for="technologies">Technologies</label>
+    <input type="text" th:field="*{technologies}">  
+    <span class="error-message" th:errors="*{technologies}"></span>
+
+    <label for="entrepriseAccueil">Entreprise</label>
+    <input type="text" th:field="*{entrepriseAccueil}">
+    <span class="error-message" th:errors="*{entrepriseAccueil}"></span>
+
+    <label for="encadrantPro">Encadrant Professionnel</label>
+    <input type="text" th:field="*{encadrantPro}">
+    <span class="error-message" th:errors="*{encadrantPro}"></span>
+
+    <div th:if="${estLicence}">
+    <label for="matriculeBinome">Matricule du binôme</label>
+    <input type="text" th:field="*{matriculeBinome}" required>
+    </div>
+
+    <button type="submit">Déposer</button>
+</form>
+<a th:href="@{/etudiant/dashboard}">Retour</a>
+
+</div>
+</body>
+</html>

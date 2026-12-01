@@ -1,7 +1,7 @@
 package com.dwa.pfe.PFE_MANAGEMENT.etudiant.dto;
 
 import com.dwa.pfe.PFE_MANAGEMENT.etudiant.entity.Niveau;
-
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -18,6 +18,7 @@ public class InscriptionEtudiantDTO {
 	    private String confirmPassword;
 
 	    @NotBlank(message = "Le matricule est obligatoire.")
+		@Pattern(regexp = "\\d{8}", message = "Le matricule doit contenir 8 chiffres.")
 	    private String matricule;
 
 	    @NotBlank(message = "Le nom est obligatoire.")

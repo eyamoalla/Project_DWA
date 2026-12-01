@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste Sujets</title>
+    <link rel="stylesheet" th:href="@{/css/inscri.css}">
+</head>
+
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="container">
+<h1>Sujets</h1>
+<div class="success" th:if="${successMessage}" th:text="${successMessage}"></div>
+<div class="error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+<p th:if="${#lists.isEmpty(sujets)}">Aucun sujet.</p>
+<table th:unless="${#lists.isEmpty(sujets)}">
+    <tr><th>Titre</th><th>Entreprise</th><th>État</th><th></th><th></th></tr>
+    <tr th:each="s : ${sujets}">
+        <td th:text="${s.titre}"></td>
+        <td th:text="${s.entreprise}"></td>
+        <td th:text="${s.etat}"></td>
+        <td><a th:href="@{/admin/sujets/{id}(id=${s.pfeId})}">Détails</a></td>
+        <td><form th:if="${s.etat.name() == 'DEPOSE'}" method="post"
+                  th:action="@{/admin/sujets/{id}/valider(id=${s.pfeId})}">
+            <button type="submit">Valider</button></form></td>
+    </tr>
+</table>
+<a th:href="@{/admin/dashboard}">Retour</a>
+</div>
+</body>
+</html>

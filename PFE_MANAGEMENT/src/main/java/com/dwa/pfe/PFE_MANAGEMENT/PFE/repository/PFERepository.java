@@ -12,4 +12,6 @@ public interface PFERepository extends JpaRepository<PFE, Integer> {
     long countByEncadrantId(Long encadrantId);
 
     List<PFE> findByEtatAndEncadrantIsNull(EtatPFE etat);
+
+    List<PFE> findByBinomeInviteId(Long etudiantId);
 }

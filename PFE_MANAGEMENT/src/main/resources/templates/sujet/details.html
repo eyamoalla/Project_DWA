@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details Sujet</title>
+    <link rel="stylesheet" th:href="@{/css/inscri.css}">
+</head>
+
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="container">
+
+<h1>Détails du sujet</h1>
+<div class="success" th:if="${successMessage}" th:text="${successMessage}"></div>
+<div class="error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+<p th:if="${sujet == null}">Aucun sujet déposé.</p>
+<div th:if="${sujet != null}">
+    <p>Titre : <span th:text="${sujet.titre}"></span></p>
+    <p>Description : <span th:text="${sujet.description}"></span></p>
+    <p>Technologies : <span th:text="${sujet.technologies}"></span></p>
+    <p>Entreprise : <span th:text="${sujet.entreprise}"></span></p>
+    <p>Encadrant Professionnel : <span th:text="${sujet.encadrantPro}"></span></p>
+    <p>État : <span th:text="${sujet.etat}"></span></p>
+    <a th:if="${sujet.etat.name() == 'DEPOSE' and retour == '/etudiant/dashboard'}"
+    th:href="@{/etudiant/sujet/modifier}">Modifier</a>
+</div>
+
+<a th:href="@{${retour}}">Retour</a>
+
+</div>
+</body>
+</html>

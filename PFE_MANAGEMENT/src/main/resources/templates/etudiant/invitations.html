@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sujets</title>
+    <link rel="stylesheet" th:href="@{/css/inscri.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<h1>Mes invitations</h1>
+<p th:if="${#lists.isEmpty(invitations)}">Aucune invitation.</p>
+<div th:each="i : ${invitations}">
+    <p th:text="${i.titre + ' - ' + i.entreprise}"></p>
+    <form th:action="@{/etudiant/invitations/{id}(id=${i.pfeId})}" method="post">
+        <button type="submit">Confirmer</button>
+    </form>
+</div>
+<a th:href="@{/etudiant/dashboard}">Retour</a>
+</body>
+</html>
