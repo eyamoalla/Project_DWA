@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes PFEs</title>
+    <link rel="stylesheet" th:href="@{/css/inscri.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<h1>Mes PFEs</h1>
+<div class="success" th:if="${successMessage}" th:text="${successMessage}"></div>
+<div class="error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+<p th:if="${#lists.isEmpty(pfes)}">Aucun PFE encadré.</p>
+<table th:unless="${#lists.isEmpty(pfes)}">
+    <tr><th>Titre</th><th>Entreprise</th><th>État</th><th></th></tr>
+    <tr th:each="p : ${pfes}">
+        <td th:text="${p.titre}"></td>
+        <td th:text="${p.entreprise}"></td>
+        <td th:text="${p.etat}"></td>
+        <td><form th:if="${p.etat.name() == 'ENCADRE'}" method="post"
+                  th:action="@{/enseignant/pfes/{id}/desister(id=${p.pfeId})}">
+            <button type="submit">Se désister</button></form></td>
+    </tr>
+</table>
+<p><a th:href="@{/enseignant/sujets}">Voir les sujets disponibles</a></p>
+<a th:href="@{/enseignant/dashboard}">Retour</a>
+
+</body>
+</html>

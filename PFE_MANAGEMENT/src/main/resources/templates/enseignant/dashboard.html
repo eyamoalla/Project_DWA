@@ -7,5 +7,10 @@
 <body>
     <div th:replace="~{fragments/header :: header}"></div>
     <h1>Dashboard Enseignant</h1>
+    <p>
+    Consulter les sujets disponibles pour les PFEs et gérer vos PFEs encadrés.
+    </p>
+    <a th:href="@{/enseignant/pfes}">Voir mes PFEs</a>
+    <a th:href="@{/enseignant/sujets}">Voir les sujets disponibles</a>
 </body>
 </html>

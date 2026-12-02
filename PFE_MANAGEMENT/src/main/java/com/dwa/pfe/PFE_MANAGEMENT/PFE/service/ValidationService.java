@@ -7,11 +7,16 @@ import com.dwa.pfe.PFE_MANAGEMENT.PFE.entity.EtatPFE;
 import com.dwa.pfe.PFE_MANAGEMENT.PFE.entity.PFE;
 import com.dwa.pfe.PFE_MANAGEMENT.PFE.repository.PFERepository;
 import com.dwa.pfe.PFE_MANAGEMENT.etudiant.entity.Niveau;
-@Service 
+import com.dwa.pfe.PFE_MANAGEMENT.user.Role;
+
+@Service
 public class ValidationService {
+    private final PfeWorkflowService workflow;
     private final PFERepository pfeRepo;
-    public ValidationService(PFERepository pfeRepo) {
+
+    public ValidationService(PFERepository pfeRepo, PfeWorkflowService workflow) {
         this.pfeRepo = pfeRepo;
+        this.workflow = workflow;
     }
 
     @PreAuthorize("hasRole('ADMINISTRATEUR')")
@@ -26,6 +31,7 @@ public class ValidationService {
         if (licence && pfe.getEtudiants().size() != 2) {
             throw new IllegalStateException("Le binôme n'a pas encore confirmé.");
         }
-        pfe.setEtat(EtatPFE.VALIDE);
+        workflow.changerEtat(pfe, EtatPFE.VALIDE, Role.ADMINISTRATEUR);
+        ;
     }
 }

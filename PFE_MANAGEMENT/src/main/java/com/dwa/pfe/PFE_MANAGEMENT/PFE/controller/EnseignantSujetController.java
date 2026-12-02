@@ -35,4 +35,22 @@ public class EnseignantSujetController {
         return "redirect:/enseignant/sujets";
     }
 
+    @GetMapping("/enseignant/pfes")
+    public String mesPfes(Authentication auth, Model model) {
+        model.addAttribute("pfes", affectationService.mesPfes(auth.getName()));
+        return "enseignant/pfes";
+    }
+
+    @PostMapping("/enseignant/pfes/{id}/desister")
+    public String desister(@PathVariable Integer id, Authentication auth,
+            RedirectAttributes redirect) {
+        try {
+            affectationService.seDesister(id, auth.getName());
+            redirect.addFlashAttribute("successMessage", "Désistement enregistré.");
+        } catch (IllegalStateException e) {
+            redirect.addFlashAttribute("errorMessage", e.getMessage());
+        }
+        return "redirect:/enseignant/pfes";
+    }
+
 }

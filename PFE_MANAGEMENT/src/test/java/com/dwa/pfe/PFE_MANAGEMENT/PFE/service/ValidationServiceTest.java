@@ -9,7 +9,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
+import org.mockito.Spy;
 import com.dwa.pfe.PFE_MANAGEMENT.PFE.entity.EtatPFE;
 import com.dwa.pfe.PFE_MANAGEMENT.PFE.entity.PFE;
 import com.dwa.pfe.PFE_MANAGEMENT.PFE.repository.PFERepository;
@@ -20,6 +20,8 @@ import com.dwa.pfe.PFE_MANAGEMENT.etudiant.entity.Niveau;
 class ValidationServiceTest {
     @Mock
     PFERepository pfeRepo;
+    @Spy
+    PfeWorkflowService workflow = new PfeWorkflowService();
     @InjectMocks
     ValidationService service;
 
